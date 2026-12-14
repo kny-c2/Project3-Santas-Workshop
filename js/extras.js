@@ -26,6 +26,7 @@ async function useCharm() {
   if (result.ok) {
     document.getElementById('charm-count').textContent = result.charms;
     message.textContent = 'Charm used: +1 hint on this puzzle. Hints left: ' + result.remaining.hints + '.';
+    document.dispatchEvent(new CustomEvent('charm-used', { detail: result }));   // tells the game page to update its hint count
   } else {
     message.textContent = result.offline ? 'Server unavailable. Try again in a moment.' : result.error;
   }

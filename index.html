@@ -31,6 +31,19 @@
     <!-- MAIN PAGE -->
     <div class="game-container">
 
+        <!-- SITE NAVIGATION (links to Kenny's pages + who is logged in) -->
+        <nav class="site-nav" aria-label="Main">
+            <a href="index.html" aria-current="page">Game</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="stats.html">Stats</a>
+            <a href="story.html">Story</a>
+            <span id="who"></span>
+            <button id="logout" type="button" hidden>Log out</button>
+        </nav>
+
+        <!-- Messages from the login check (for example, "Server unavailable") -->
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
         <!-- HEADER -->
         <header class="game-header">
 
@@ -55,7 +68,7 @@
             <!-- Header buttons -->
             <div class="header-actions">
 
-                <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch day and night mode">
+                <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to day mode">
 
                     ☀
 
@@ -349,6 +362,10 @@
     </div>
 
 
+    <!-- Kenny's rewards panel: charms, gifts, story (filled in by js/extras.js) -->
+    <section id="extras" class="panel-card extras-card"></section>
+
+
     <div class="panel-card festive-card">
 
         <div class="gift-decoration" aria-hidden="true">
@@ -375,12 +392,6 @@
     <p>
         ✦ Made with Christmas Magic ✦
     </p>
-
-    <button id="main-menu-btn" class="footer-button" type="button">
-
-        Main Menu
-
-    </button>
 
 </footer>
 
@@ -416,6 +427,17 @@
 
         </div>
 
+        <!-- What the server decided: score, level change, gifts, charm, chapter -->
+        <div id="win-rewards" class="win-rewards"></div>
+
+        <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+
+        <button id="retry-save-btn" class="control-button" type="button" hidden>
+
+            Try saving again
+
+        </button>
+
         <button id="play-again-btn" class="primary-button" type="button">
 
             Play Again
@@ -434,14 +456,16 @@
 
 
 <!-- BACKGROUND MUSIC -->
-<audio id="background-music" src="audio/christmas-music.mp3" loop>
+<audio id="background-music" src="audio/chistmas-music.mp3.mp3" loop preload="none">
 </audio>
 
 
 <!-- JAVASCRIPT FILES -->
 
-<!-- Kenny's API loads before our game scripts -->
+<!-- Kenny's files load before the game scripts -->
 <script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/extras.js"></script>
 
 <script src="js/timer.js"></script>
 <script src="js/board.js"></script>
