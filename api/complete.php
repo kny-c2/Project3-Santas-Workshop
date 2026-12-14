@@ -5,7 +5,7 @@
 require "helpers.php";
 require "game_rules.php";
 require_method('POST');
-$startTime = microtime(true);          // built in: the time right now, in seconds (for analytics)
+$startTime = microtime(true);          //the time right now in seconds for analytics
 $userId = require_login();
 $in = read_json();
 

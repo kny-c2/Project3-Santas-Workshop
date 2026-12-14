@@ -30,7 +30,6 @@ if (!$row || !password_verify($password, $row['password_hash'])) {
 }
 
 $userId = (int) $row['user_id'];
-
 $stmt = $conn->prepare("UPDATE auth_credentials SET last_login_at = NOW() WHERE user_id = ?");
 $stmt->bind_param("i", $userId);
 $stmt->execute();

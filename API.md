@@ -6,7 +6,55 @@ How the front end (JavaScript in the browser) talks to the back end (PHP + MySQL
 - **Back end + `js/api.js`:** Kenny
 - **Devin never calls `fetch` directly.** Call the functions in `js/api.js`. Each one returns a Promise with the JSON shown below, so use `await`.
 
-Until Thursday, Devin builds with his own local shuffle. On Thursday we swap in `newPuzzle()` and `completeGame()`.
+The back end is done and running on Codd. Build `index.html`, `css/style.css`, and `js/game.js` against this file and `js/api.js`.
+
+---
+
+## Hooking up the game page (index.html)
+
+Everything else is already in the repo. You only add your three files and these lines.
+
+**1. In `<head>`, load the CSS in this order:**
+```html
+<link rel="stylesheet" href="css/pages.css">   <!-- Kenny: colors, header, buttons -->
+<link rel="stylesheet" href="css/style.css">   <!-- Devin: the board -->
+<link rel="stylesheet" href="css/themes.css">  <!-- Kenny: level looks -->
+```
+
+**2. At the top of `<body>`, copy the header from `leaderboard.html`** (the `<header class="site-header">` block) and change `aria-current="page"` to the Game link. Add a status line:
+```html
+<p id="status" class="status" role="status"></p>
+```
+
+**3. Somewhere on the page, add an empty rewards panel.** Kenny's `extras.js` fills it in:
+```html
+<aside id="extras"></aside>
+```
+
+**4. At the end of `<body>`, load the scripts in this order:**
+```html
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/game.js"></script>
+```
+
+**5. In `game.js`, start like this:**
+```js
+document.addEventListener('DOMContentLoaded', async function () {
+  const me = await setupPage(true);   // from common.js: sends logged-out players to login.html,
+  if (!me) return;                    // applies day/night + level look, wires the Log out button
+  // me.preferences.board_size, me.preferences.picture_set, me.levels, etc. are ready to use
+  // ...then call newPuzzle(...) and draw the board
+});
+```
+
+**6. After a win is saved** (`completeGame` returned `ok: true`), refresh the rewards panel:
+```js
+if (typeof refreshExtras === 'function') refreshExtras();
+```
+
+**7. Test it on Codd, not just on your computer.** Log in, solve a 3x3, and check that a `completed` row shows up in `game_sessions`.
 
 ---
 
@@ -17,7 +65,7 @@ Until Thursday, Devin builds with his own local shuffle. On Thursday we swap in 
 | Board | Array of numbers, row by row, `0` = empty spot. Solved 4×4 = `[1,2,3,...,15,0]` |
 | Board sizes | `3`, `4`, `6`, `8`, `10` |
 | Picture sets | `"moonlit_village"`, `"candlelit_window"`, `"frosted_pines"` |
-| Moves | Array of tile numbers in the order the player moved them, e.g. `[9, 13, 6]` |
+| Moves | Array of tile numbers in the order they moved, **one entry per single tile**, e.g. `[9, 13, 6]`. If one click slides several tiles in a row or column, add each tile separately, starting with the one next to the empty spot. Every entry must be a tile that was touching the empty spot at that moment, or the win is rejected (`422 not_solved`) |
 | Themes | `"snowfall"` (levels 1–2), `"candlelight"` (level 3), `"starlight"` (level 4). Put class `theme-<name>` on `<body>` |
 
 **Levels**
@@ -46,7 +94,7 @@ Until Thursday, Devin builds with his own local shuffle. On Thursday we swap in 
 | 422 | Bad values (wrong board size, moves don't solve the board) |
 | 500 | Server or database problem |
 
-**If the server is down:** `api.js` returns `{ "ok": false, "offline": true }`. Show **"Not saved: server unavailable."** Keep the result in memory for this visit only. Don't save it to localStorage.
+**If the server is down:** `api.js` returns `{ "ok": false, "offline": true, "code": "offline" }` (or `"code": "timeout"` after 8 seconds). Show **"Not saved: server unavailable."** Keep the result in memory for this visit only. Don't save it to localStorage.
 
 ---
 
@@ -134,7 +182,8 @@ Get:
   "charms": 1
 }
 ```
-Keep `session_id` and `puzzle_id`. You need them for the calls below.
+Keep `session_id` and `puzzle_id`. You need them for the calls below. (`api.js` also saves the session in `currentSessionId`, which the charm button in `extras.js` uses.)
+The server never sends the solution. Hints have to be worked out in `game.js` (for example, suggest a move that puts a tile closer to where it belongs).
 Errors: `422 invalid_input`, `404 not_found`
 
 ### useAssist(sessionId, type)
@@ -177,7 +226,7 @@ Errors: `422 not_solved`, `409 game_over` (already saved), `403 not_your_game`
 `GET api/leaderboard.php?board_size=4&level=2&assisted=0`
 ```json
 { "ok": true, "rows": [
-  { "rank": 1, "display_name": "Kenny", "moves": 58, "seconds": 71, "finished_at": "2026-12-10 21:04:00" }
+  { "rank": 1, "display_name": "Kenny", "moves": 58, "seconds": 71, "picture_set": "moonlit_village", "finished_at": "2026-12-10 21:04:00" }
 ] }
 ```
 Ranked by fewest moves, then fewest seconds, then earliest. Top 25.

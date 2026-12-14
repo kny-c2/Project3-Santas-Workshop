@@ -1,7 +1,7 @@
 <?php
 // use_assist.php: use a hint, a preview, or a Starlight Charm (which adds 1 extra hint).
 // JavaScript sends:  POST {"session_id": 57, "type": "hint"}     type = "hint", "preview", or "charm"
-// Ask FIRST, then show the hint/preview only if this says ok.
+// Ask FIRST then show the hint/preview only if this says ok.
 require "helpers.php";
 require "game_rules.php";
 require_method('POST');
@@ -16,7 +16,7 @@ if ($sessionId === null || !in_array($type, ['hint', 'preview', 'charm'], true))
 
 $conn->begin_transaction();
 try {
-    // FOR UPDATE locks this row until we commit, so two clicks at once can't both spend the last hint
+    // FOR UPDATE locks this row until we commit so two clicks at once can't both spend the last hint
     $stmt = $conn->prepare(
         "SELECT user_id, level, status, hints_used, previews_used, charms_used
          FROM game_sessions WHERE session_id = ? FOR UPDATE"

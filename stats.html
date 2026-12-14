@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your stats</title>
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body class="theme-snowfall">
+  <header class="site-header">
+    <p class="brand">Santa's Workshop: Silent Night</p>
+    <nav aria-label="Main">
+      <a href="index.html">Game</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="stats.html" aria-current="page">Stats</a>
+      <a href="story.html">Story</a>
+    </nav>
+    <span id="who"></span>
+    <button id="logout" type="button" hidden>Log out</button>
+  </header>
+
+  <main class="page">
+    <h1>Your stats</h1>
+    <p class="lead">Everything here is worked out from your saved games, one row per board size.</p>
+
+    <h2>By board size</h2>
+    <div class="table-scroll" role="region" aria-labelledby="sizes-caption" tabindex="0">
+      <table>
+        <caption id="sizes-caption">Your games by board size</caption>
+        <thead>
+          <tr>
+            <th scope="col">Board</th>
+            <th scope="col">Current level</th>
+            <th scope="col" class="num">Games started</th>
+            <th scope="col" class="num">Finished</th>
+            <th scope="col" class="num">Quit</th>
+            <th scope="col" class="num">Avg moves (finished)</th>
+            <th scope="col" class="num">Avg time (finished)</th>
+            <th scope="col" class="num">Assisted finishes</th>
+          </tr>
+        </thead>
+        <tbody id="size-rows"></tbody>
+      </table>
+    </div>
+    <p class="table-note">"Finished" averages use finished games only. Assisted = used a hint, preview, or charm.
+      Quit = left unfinished, and never counted toward your level.</p>
+
+    <h2>Level changes</h2>
+    <div class="table-scroll" role="region" aria-labelledby="history-caption" tabindex="0">
+      <table>
+        <caption id="history-caption">Your level changes</caption>
+        <thead>
+          <tr>
+            <th scope="col">When</th>
+            <th scope="col">Board</th>
+            <th scope="col">Change</th>
+            <th scope="col" class="num">Average score</th>
+          </tr>
+        </thead>
+        <tbody id="history-rows"></tbody>
+      </table>
+    </div>
+    <p class="table-note">Score = moves used / scramble slides, averaged over your last 3 finished games at that level.
+      An average of 2.0 or less (with no assists) moves you up; 4.0 or more moves you down.</p>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/stats.js"></script>
+</body>
+</html>

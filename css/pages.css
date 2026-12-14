@@ -1,0 +1,149 @@
+/* pages.css: the shared look for Kenny's pages (login, leaderboard, stats, story)
+   and the gifts + charms panel on the game page.
+   All colors are CSS variables, so the level looks (themes.css) and day mode can swap them. */
+
+:root {
+  --bg: #0f1a2e;          
+  --card: #1b2a45;
+  --text: #f3f4f8;
+  --muted: #b4bdd0;
+  --accent: #8ecae6;
+  --border: #33476b;
+  --error: #ff9b9b;
+  --ok: #9be8b4;
+}
+
+/* Day mode: the player picks it on the game page; it's saved in preferences */
+body.day {
+  --bg: #eef3fa;
+  --card: #ffffff;
+  --text: #14213d;
+  --muted: #4a5670;
+  --accent: #1d6a96;
+  --border: #c8d3e6;
+  --error: #a32020;
+  --ok: #1f6b38;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ---------- Header + navigation ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.brand { margin: 0; font-weight: 700; color: var(--accent); }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-header nav a { color: var(--text); text-decoration: none; padding: 4px 0; }
+.site-header nav a[aria-current="page"] { border-bottom: 2px solid var(--accent); }
+#who { color: var(--muted); font-size: 0.9rem; margin-left: auto; }
+
+/* ---------- Page layout ---------- */
+.page { max-width: 900px; margin: 0 auto; padding: 24px 20px 48px; }
+.page.narrow { max-width: 420px; }
+h1 { margin: 0 0 8px; font-size: 1.8rem; }
+h2 { font-size: 1.3rem; }
+.lead { color: var(--muted); margin-top: 0; }
+
+/* ---------- Forms + buttons ---------- */
+label { display: block; margin: 16px 0 4px; font-weight: 600; }
+.hint { font-weight: 400; color: var(--muted); }
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin-bottom: 16px; }
+.filters label { margin: 0 0 4px; }
+.filters > div { min-width: 140px; }
+.checkbox { display: flex; align-items: center; gap: 8px; font-weight: 400; margin: 0; }
+.checkbox input { width: auto; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+button {
+  padding: 10px 18px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  cursor: pointer;
+}
+button.primary { background: var(--accent); color: var(--bg); font-weight: 600; }
+
+/* Keyboard users always see where they are */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Status messages (screen readers announce these) ---------- */
+.status { min-height: 1.6em; margin-top: 16px; }
+.status.error { color: var(--error); }
+.status.success { color: var(--ok); }
+
+/* ---------- Tables ---------- */
+/* Wide tables scroll sideways inside this box on small phones, never the whole page */
+.table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+caption { text-align: left; padding: 12px; color: var(--muted); caption-side: bottom; font-size: 0.9rem; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; }
+.empty { color: var(--muted); }
+.table-note { color: var(--muted); font-size: 0.9rem; margin: 8px 0 24px; }
+
+/* ---------- Story ---------- */
+.chapter-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 16px 0 24px; }
+.chapter-list button[aria-current="true"] { background: var(--accent); color: var(--bg); }
+.chapter-list .locked { opacity: 0.7; border-style: dashed; }
+.chapter {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+.chapter h2 { margin-top: 0; color: var(--accent); }
+
+/* ---------- Gifts + charms panel (on the game page) ---------- */
+#extras {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+#extras h2 { margin: 0 0 8px; font-size: 1.15rem; }
+#extras h3 { margin: 16px 0 8px; font-size: 1rem; }
+.charm-count { font-size: 1.1rem; }
+.gift-list { list-style: none; padding: 0; margin: 0; }
+.gift-list li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.gift-list li:last-child { border-bottom: none; }
+.gift-name { font-weight: 600; }
+.gift-state { margin-left: 8px; font-size: 0.85rem; color: var(--muted); }
+.gift-list li.earned .gift-state { color: var(--ok); }
+.gift-desc { display: block; color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+  .site-header { padding: 12px; }
+  #who { margin-left: 0; width: 100%; }
+  h1 { font-size: 1.5rem; }
+  .buttons button { flex: 1; }
+}

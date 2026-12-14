@@ -1,0 +1,22 @@
+/* themes.css: the 3 "level looks" (undergraduate feature: festive theme system).
+   PHP decides which look a player gets from their level (theme_rules table):
+     Level 1-2 = snowfall, Level 3 = candlelight, Level 4 = starlight
+   The page puts class "theme-<name>" on <body>, and these rules swap a few color
+   variables. Load this file AFTER the page's main stylesheet so it wins. */
+
+body.theme-snowfall    { --accent: #8ecae6; --glow: rgba(142, 202, 230, 0.22); }
+body.theme-candlelight { --accent: #f4a259; --glow: rgba(244, 162, 89, 0.22); }
+body.theme-starlight   { --accent: #ffd166; --glow: rgba(255, 209, 102, 0.26); }
+
+/* Day mode: darker accents so text stays readable on a light background */
+body.day.theme-snowfall    { --accent: #1d6a96; --glow: rgba(29, 106, 150, 0.12); }
+body.day.theme-candlelight { --accent: #b3541e; --glow: rgba(179, 84, 30, 0.12); }
+body.day.theme-starlight   { --accent: #8a6d00; --glow: rgba(138, 109, 0, 0.14); }
+
+/* A soft glow across the top of the page in the look's color */
+body.theme-snowfall,
+body.theme-candlelight,
+body.theme-starlight {
+  background-image: radial-gradient(ellipse at top, var(--glow), transparent 60%);
+  background-repeat: no-repeat;
+}

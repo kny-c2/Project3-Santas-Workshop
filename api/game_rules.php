@@ -29,7 +29,6 @@ function solved_board($size) {
     $board[] = 0;                            // $array[] = x adds x to the end (like JS push)
     return $board;
 }
-
 function is_solved($board, $size) {
     return $board === solved_board($size);
 }

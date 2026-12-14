@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Santa's Workshop: Silent Night</title>
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body class="theme-snowfall">
+  <header class="site-header">
+    <p class="brand">Santa's Workshop: Silent Night</p>
+    <nav aria-label="Main">
+      <a href="leaderboard.html">Leaderboard</a>
+    </nav>
+  </header>
+
+  <main class="page narrow">
+    <h1>Welcome to the Workshop</h1>
+    <p class="lead">Log in or create an account to save your games, levels, and gifts.</p>
+
+    <form id="login-form" novalidate>
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username"
+             required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+"
+             aria-describedby="username-hint">
+      <small id="username-hint" class="hint">3-30 letters, numbers, or _</small>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password"
+             required minlength="8" maxlength="72" aria-describedby="password-hint">
+      <small id="password-hint" class="hint">At least 8 characters</small>
+
+      <label for="display-name">Display name <span class="hint">(new accounts only, optional)</span></label>
+      <input id="display-name" name="display_name" maxlength="50">
+
+      <div class="buttons">
+        <button type="submit" class="primary">Log in</button>
+        <button type="button" id="register-button">Create account</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

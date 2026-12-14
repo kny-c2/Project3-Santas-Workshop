@@ -9,6 +9,7 @@
 
 const API_BASE = 'api/';        // the PHP files live in the api folder next to index.html
 const TIMEOUT_MS = 8000;        // give up after 8 seconds
+let currentSessionId = null;    // the game in progress (set by newPuzzle). extras.js uses it for charms
 
 // Send one request and unpack the JSON answer.
 // fetch, AbortController, setTimeout, and response.json() are all built into JavaScript.
@@ -80,12 +81,16 @@ function savePreferences(prefs) {
 
 // Shuffle: newPuzzle(4, 'moonlit_village', null)
 // Reset:   newPuzzle(4, 'moonlit_village', currentPuzzleId)
-function newPuzzle(boardSize, pictureSet, puzzleId) {
-  return postJson('new_puzzle.php', {
+async function newPuzzle(boardSize, pictureSet, puzzleId) {
+  const result = await postJson('new_puzzle.php', {
     board_size: boardSize,
     picture_set: pictureSet,
     puzzle_id: (puzzleId === undefined) ? null : puzzleId,
   });
+  if (result.ok) {
+    currentSessionId = result.session_id;     // remember the game in progress
+  }
+  return result;
 }
 
 // type = 'hint', 'preview', or 'charm'. Only show the hint/preview if result.ok is true.
@@ -94,8 +99,12 @@ function useAssist(sessionId, type) {
 }
 
 // moves = list of tile numbers in the order the player moved them. Call ONCE when solved.
-function completeGame(sessionId, moves, seconds) {
-  return postJson('complete.php', { session_id: sessionId, moves: moves, seconds: Math.round(seconds) });
+async function completeGame(sessionId, moves, seconds) {
+  const result = await postJson('complete.php', { session_id: sessionId, moves: moves, seconds: Math.round(seconds) });
+  if (result.ok) {
+    currentSessionId = null;                  // that game is over
+  }
+  return result;
 }
 
 // ---------- Other pages ----------

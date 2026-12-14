@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard | Santa's Workshop: Silent Night</title>
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body class="theme-snowfall">
+  <header class="site-header">
+    <p class="brand">Santa's Workshop: Silent Night</p>
+    <nav aria-label="Main">
+      <a href="index.html">Game</a>
+      <a href="leaderboard.html" aria-current="page">Leaderboard</a>
+      <a href="stats.html">Stats</a>
+      <a href="story.html">Story</a>
+    </nav>
+    <span id="who"></span>
+    <button id="logout" type="button" hidden>Log out</button>
+  </header>
+
+  <main class="page">
+    <h1>Leaderboard</h1>
+    <p class="lead">Fewest moves wins. Ties go to the faster time, then whoever finished first.
+      Only games on the same board size and level are ranked together.</p>
+
+    <form class="filters" id="filters">
+      <div>
+        <label for="board-size">Board size</label>
+        <select id="board-size">
+          <option value="3">3 x 3</option>
+          <option value="4" selected>4 x 4</option>
+          <option value="6">6 x 6</option>
+          <option value="8">8 x 8</option>
+          <option value="10">10 x 10</option>
+        </select>
+      </div>
+      <div>
+        <label for="level">Level</label>
+        <select id="level">
+          <option value="1">1: Snowflake</option>
+          <option value="2" selected>2: Candle</option>
+          <option value="3">3: Star</option>
+          <option value="4">4: Silent Night</option>
+        </select>
+      </div>
+      <div>
+        <label class="checkbox" for="assisted">
+          <input type="checkbox" id="assisted"> Show games that used hints, previews, or charms
+        </label>
+      </div>
+    </form>
+
+    <div class="table-scroll" role="region" aria-labelledby="board-caption" tabindex="0">
+      <table>
+        <caption id="board-caption"></caption>
+        <thead>
+          <tr>
+            <th scope="col" class="num">Rank</th>
+            <th scope="col">Player</th>
+            <th scope="col" class="num">Moves</th>
+            <th scope="col" class="num">Time</th>
+            <th scope="col">Picture</th>
+            <th scope="col">Finished</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="table-note">Top 25. Time is minutes:seconds.</p>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/leaderboard.js"></script>
+</body>
+</html>

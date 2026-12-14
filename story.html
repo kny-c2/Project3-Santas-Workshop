@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santa's Workshop: Silent Night</title>
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body class="theme-snowfall">
+  <header class="site-header">
+    <p class="brand">Santa's Workshop: Silent Night</p>
+    <nav aria-label="Main">
+      <a href="index.html">Game</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="stats.html">Stats</a>
+      <a href="story.html" aria-current="page">Story</a>
+    </nav>
+    <span id="who"></span>
+    <button id="logout" type="button" hidden>Log out</button>
+  </header>
+
+  <main class="page">
+    <h1>The Lamplighter's Silent Night</h1>
+    <p class="lead" id="progress"></p>
+
+    <nav aria-label="Chapters">
+      <ul class="chapter-list" id="chapter-list"></ul>
+    </nav>
+
+    <article class="chapter" id="chapter" aria-live="polite">
+      <h2 id="chapter-title"></h2>
+      <p id="chapter-body"></p>
+    </article>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/story.js"></script>
+</body>
+</html>
