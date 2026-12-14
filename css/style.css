@@ -1,0 +1,852 @@
+/* SANTA'S WORKSHOP */
+
+
+/* COLOR VARIABLES */
+
+:root {
+
+    --background-color: #0B1725;
+
+    --panel-color: #14283B;
+
+    --panel-light: #1D354B;
+
+    --accent-color: #D9AD55;
+
+    --accent-hover: #F0CA79;
+
+    --text-color: #F5F1E8;
+
+    --muted-text: #A9BAC8;
+
+    --tile-color: #294966;
+
+    --empty-tile-color: #091421;
+
+    --border-color: rgba(217, 173, 85, 0.25);
+
+    --success-color: #78C69A;
+
+    --danger-color: #D97878;
+
+    --font-main: 'DM Sans', sans-serif;
+
+    --font-heading: 'Playfair Display', serif;
+
+    --container-width: 1450px;
+
+}
+
+
+/* LEVEL THEMES */
+
+body.theme-snowfall {
+
+    --accent-color: #D9AD55;
+
+    --panel-color: #14283B;
+
+}
+
+
+body.theme-candlelight {
+
+    --accent-color: #E9A94E;
+
+    --panel-color: #382B26;
+
+}
+
+
+body.theme-starlight {
+
+    --accent-color: #A8B7FF;
+
+    --panel-color: #191E3D;
+
+}
+
+
+/* BASIC RESET */
+
+* {
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+/* BODY */
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at top,
+            #203B53 0%,
+            var(--background-color) 65%);
+
+    color: var(--text-color);
+
+    font-family: var(--font-main);
+
+    overflow-x: hidden;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+
+}
+
+
+/* BUTTON AND SELECT FONT */
+
+button,
+select {
+
+    font-family: inherit;
+
+}
+
+
+button {
+
+    cursor: pointer;
+
+}
+
+
+/* MAIN CONTAINER */
+
+.game-container {
+
+    width: min(95%, var(--container-width));
+
+    margin: 0 auto;
+
+    padding: 25px 0 35px;
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/* HEADER STYLING */
+
+.game-header {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 145px;
+
+    margin-bottom: 25px;
+
+    text-align: center;
+
+}
+
+
+.header-content h1 {
+
+    color: var(--accent-color);
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(2rem, 5vw, 3.5rem);
+
+    margin: 8px 0;
+
+}
+
+
+.header-subtitle {
+
+    color: var(--muted-text);
+
+    font-size: 0.75rem;
+
+    letter-spacing: 4px;
+
+    font-weight: 700;
+
+}
+
+
+.header-description {
+
+    color: var(--text-color);
+
+    font-family: var(--font-heading);
+
+    font-size: 1.2rem;
+
+    font-style: italic;
+
+}
+
+
+.header-decoration {
+
+    color: var(--accent-color);
+
+    letter-spacing: 10px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.header-actions {
+
+    position: absolute;
+
+    right: 0;
+
+    top: 10px;
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+
+/* HEADER ICON BUTTONS */
+
+.icon-button {
+
+    width: 42px;
+
+    height: 42px;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 50%;
+
+    background: var(--panel-color);
+
+    color: var(--accent-color);
+
+    font-size: 1.2rem;
+
+    transition: 0.2s ease;
+
+}
+
+
+.icon-button:hover {
+
+    background: var(--panel-light);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* GAME SETTINGS */
+
+.settings-panel {
+
+    display: flex;
+
+    align-items: end;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 20px;
+
+    background: var(--panel-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.setting-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+
+.setting-group label {
+
+    color: var(--muted-text);
+
+    font-size: 0.85rem;
+
+}
+
+
+.setting-group select {
+
+    min-width: 180px;
+
+    padding: 11px 14px;
+
+    background: var(--panel-light);
+
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 6px;
+
+    outline: none;
+
+}
+
+
+.setting-group select:focus-visible {
+
+    outline: 2px solid var(--accent-color);
+
+    outline-offset: 2px;
+
+}
+
+
+/* BUTTONS */
+
+.primary-button {
+
+    padding: 12px 22px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: var(--accent-color);
+
+    color: #182332;
+
+    font-weight: 700;
+
+    transition: 0.2s ease;
+
+}
+
+
+.primary-button:hover {
+
+    background: var(--accent-hover);
+
+    transform: translateY(-2px);
+
+}
+
+
+.control-button {
+
+    padding: 11px 18px;
+
+    background: var(--panel-light);
+
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 6px;
+
+    font-weight: 600;
+
+    transition: 0.2s ease;
+
+}
+
+
+.control-button:hover {
+
+    background: var(--accent-color);
+
+    color: #182332;
+
+}
+
+
+button:focus-visible {
+
+    outline: 3px solid var(--accent-color);
+
+    outline-offset: 3px;
+
+}
+
+
+/* PLAYER STATISTICS */
+
+.stats-panel {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.stat-card {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    padding: 18px;
+
+    background: var(--panel-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+}
+
+
+.stat-icon {
+
+    font-size: 1.7rem;
+
+}
+
+
+.stat-label {
+
+    color: var(--muted-text);
+
+    font-size: 0.7rem;
+
+    letter-spacing: 1px;
+
+}
+
+
+.stat-value {
+
+    margin-top: 4px;
+
+    color: var(--accent-color);
+
+    font-size: 1.4rem;
+
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+/* MAIN GAME LAYOUT */
+
+.game-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(180px, 0.85fr) minmax(350px, 2fr) minmax(180px, 0.85fr);
+
+    gap: 22px;
+
+    align-items: start;
+
+}
+
+
+/* SIDE PANELS */
+
+.side-panel {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+}
+
+
+.panel-card {
+
+    padding: 20px;
+
+    background: var(--panel-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+}
+
+
+.panel-card h2 {
+
+    margin-bottom: 12px;
+
+    color: var(--accent-color);
+
+    font-family: var(--font-heading);
+
+    font-size: 1.2rem;
+
+}
+
+
+.panel-card p {
+
+    color: var(--muted-text);
+
+    font-size: 0.9rem;
+
+    line-height: 1.7;
+
+}
+
+
+.panel-card p+p {
+
+    margin-top: 10px;
+
+}
+
+
+/* INSTRUCTIONS */
+
+.instructions-list {
+
+    padding-left: 20px;
+
+    color: var(--muted-text);
+
+    font-size: 0.85rem;
+
+    line-height: 1.8;
+
+}
+
+
+/* KEYBOARD DISPLAY */
+
+.keyboard-controls {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin: 15px 0;
+
+}
+
+
+.keyboard-controls span {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 32px;
+
+    height: 32px;
+
+    background: var(--panel-light);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 5px;
+
+    color: var(--accent-color);
+
+    font-weight: bold;
+
+}
+
+
+.small-text {
+
+    font-size: 0.78rem !important;
+
+}
+
+
+/* ORIGINAL PICTURE */
+
+.reference-image-container {
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    border: 2px solid var(--border-color);
+
+    margin: 15px 0;
+
+}
+
+
+.reference-image-container img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+}
+
+
+/* FESTIVE GIFT PANEL */
+
+.festive-card {
+
+    text-align: center;
+
+}
+
+
+.gift-decoration {
+
+    margin-bottom: 10px;
+
+    font-size: 3rem;
+
+}
+
+/* FOOTER */
+
+.game-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-top: 35px;
+
+    padding: 20px 5px;
+
+    border-top: 1px solid var(--border-color);
+
+}
+
+
+.game-footer p {
+
+    color: var(--muted-text);
+
+    font-size: 0.85rem;
+
+}
+
+
+.footer-button {
+
+    background: none;
+
+    border: none;
+
+    color: var(--accent-color);
+
+    font-weight: 600;
+
+}
+
+
+/* WINNING Medal */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.8);
+
+    z-index: 100;
+
+}
+
+
+.modal.hidden {
+
+    display: none;
+
+}
+
+
+.modal-content {
+
+    width: min(100%, 420px);
+
+    padding: 35px;
+
+    background: var(--panel-color);
+
+    border: 1px solid var(--accent-color);
+
+    border-radius: 14px;
+
+    text-align: center;
+
+}
+
+
+.modal-content h2 {
+
+    margin: 20px 0 10px;
+
+    color: var(--accent-color);
+
+    font-family: var(--font-heading);
+
+}
+
+
+.modal-content p {
+
+    color: var(--muted-text);
+
+    margin-bottom: 12px;
+
+}
+
+
+.win-decoration {
+
+    font-size: 2.5rem;
+
+}
+
+
+.win-statistics {
+
+    margin: 20px 0;
+
+}
+
+
+.win-statistics p {
+
+    color: var(--text-color);
+
+}
+
+
+.modal-content button {
+
+    margin: 5px;
+
+}
+
+
+/* SNOWFALL BACKGROUND */
+
+.snowfall {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    opacity: 0.25;
+
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white 50%, transparent),
+        radial-gradient(2px 2px at 90px 70px, white 50%, transparent),
+        radial-gradient(3px 3px at 160px 120px, white 50%, transparent);
+
+    background-size: 200px 200px;
+
+    animation: snowfall 15s linear infinite;
+
+}
+
+
+@keyframes snowfall {
+
+    from {
+
+        background-position: 0 0;
+
+    }
+
+    to {
+
+        background-position: 0 200px;
+
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .snowfall {
+
+        animation: none;
+
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+}
