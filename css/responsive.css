@@ -1,0 +1,199 @@
+/* TABLETS */
+
+@media (max-width: 1050px) {
+
+    .game-layout {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+    .puzzle-section {
+
+        grid-column: 1 / -1;
+
+        grid-row: 1;
+
+        max-width: 700px;
+
+        justify-self: center;
+
+    }
+
+    .left-panel,
+    .right-panel {
+
+        flex-direction: row;
+
+        align-items: stretch;
+
+    }
+
+    .panel-card {
+
+        flex: 1;
+
+    }
+
+}
+
+
+/* SMALL TABLETS AND LARGE PHONES */
+
+@media (max-width: 700px) {
+
+    .game-container {
+
+        width: 94%;
+
+        padding-top: 15px;
+
+    }
+
+    .game-header {
+
+        min-height: 125px;
+
+    }
+
+    .header-actions {
+
+        right: 0;
+
+        top: 0;
+
+    }
+
+    .settings-panel {
+
+        align-items: stretch;
+
+        flex-direction: column;
+
+    }
+
+    .setting-group select {
+
+        width: 100%;
+
+    }
+
+    .stats-panel {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .game-layout {
+
+        display: flex;
+
+        flex-direction: column;
+
+    }
+
+    .puzzle-section {
+
+        width: 100%;
+
+        padding: 12px;
+
+    }
+
+    .left-panel,
+    .right-panel {
+
+        width: 100%;
+
+        flex-direction: column;
+
+    }
+
+    .puzzle-board {
+
+        gap: 2px;
+
+        padding: 3px;
+
+    }
+
+    .puzzle-controls {
+
+        gap: 6px;
+
+    }
+
+    .control-button {
+
+        flex: 1;
+
+        padding: 10px 8px;
+
+        font-size: 0.85rem;
+
+    }
+
+    .game-footer {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        text-align: center;
+
+    }
+
+}
+
+
+/* SMALL PHONES */
+
+@media (max-width: 400px) {
+
+    .header-content h1 {
+
+        font-size: 1.8rem;
+
+    }
+
+    .header-subtitle {
+
+        font-size: 0.6rem;
+
+        letter-spacing: 2px;
+
+    }
+
+    .stats-panel {
+
+        gap: 8px;
+
+    }
+
+    .stat-card {
+
+        padding: 12px 8px;
+
+        gap: 8px;
+
+    }
+
+    .stat-icon {
+
+        font-size: 1.2rem;
+
+    }
+
+    .stat-value {
+
+        font-size: 1.1rem;
+
+    }
+
+    .stat-label {
+
+        font-size: 0.6rem;
+
+    }
+
+}
