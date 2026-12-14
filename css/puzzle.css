@@ -1,0 +1,272 @@
+/* PUZZLE SECTION */
+
+.puzzle-section {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 22px;
+
+    background: var(--panel-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+}
+
+
+/* PUZZLE HEADING */
+
+.puzzle-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+
+}
+
+
+.picture-category {
+
+    color: var(--muted-text);
+
+    font-size: 0.7rem;
+
+    letter-spacing: 2px;
+
+}
+
+
+.puzzle-heading h2 {
+
+    margin-top: 5px;
+
+    color: var(--accent-color);
+
+    font-family: var(--font-heading);
+
+    font-size: 1.5rem;
+
+}
+
+
+.board-size-label {
+
+    padding: 7px 12px;
+
+    background: var(--panel-light);
+
+    border-radius: 5px;
+
+    color: var(--accent-color);
+
+    font-size: 0.8rem;
+
+    font-weight: 700;
+
+}
+
+
+/* PUZZLE GRID */
+
+.puzzle-board {
+
+    --board-size: 4;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(var(--board-size), minmax(0, 1fr));
+
+    grid-template-rows:
+        repeat(var(--board-size), minmax(0, 1fr));
+
+    gap: 3px;
+
+    width: 100%;
+
+    max-width: 650px;
+
+    aspect-ratio: 1 / 1;
+
+    margin: 0 auto;
+
+    padding: 5px;
+
+    background: var(--empty-tile-color);
+
+    border: 3px solid var(--accent-color);
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+}
+
+
+/* INDIVIDUAL IMAGE TILES */
+
+.puzzle-tile {
+
+    position: relative;
+
+    min-width: 0;
+
+    min-height: 0;
+
+    aspect-ratio: 1 / 1;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    background-color: var(--tile-color);
+
+    background-repeat: no-repeat;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.15s ease,
+        filter 0.15s ease;
+
+}
+
+
+/* EMPTY SPACE */
+
+.puzzle-tile.empty-tile {
+
+    background: var(--empty-tile-color) !important;
+
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+
+    cursor: default;
+
+}
+
+
+/* MOVABLE TILES */
+
+.puzzle-tile.movable-tile {
+
+    outline: 2px solid var(--accent-color);
+
+    outline-offset: -3px;
+
+}
+
+
+.puzzle-tile.movable-tile:hover {
+
+    filter: brightness(1.2);
+
+    z-index: 2;
+
+}
+
+
+/* HINT TILE */
+
+.puzzle-tile.hint-tile {
+
+    outline: 4px solid var(--success-color);
+
+    outline-offset: -4px;
+
+    filter: brightness(1.3);
+
+    z-index: 3;
+
+}
+
+
+/* KEYBOARD FOCUS */
+
+.puzzle-tile:focus-visible {
+
+    outline: 4px solid var(--accent-hover);
+
+    outline-offset: -4px;
+
+    z-index: 4;
+
+}
+
+
+/* =========================================
+   PUZZLE CONTROLS
+   ========================================= */
+
+.puzzle-controls {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+}
+
+
+.hint-button {
+
+    border-color: var(--accent-color);
+
+}
+
+
+/* GAME MESSAGE */
+
+.game-message {
+
+    min-height: 35px;
+
+    margin-top: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: var(--muted-text);
+
+    font-size: 0.9rem;
+
+    text-align: center;
+
+}
+
+
+/* COMPLETED BOARD */
+
+.puzzle-board.puzzle-complete {
+
+    border-color: var(--success-color);
+
+    box-shadow:
+        0 0 20px rgba(120, 198, 154, 0.3);
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .puzzle-tile {
+
+        transition: none;
+
+    }
+
+}
