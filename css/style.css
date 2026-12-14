@@ -466,3 +466,387 @@ button:focus-visible {
 
 }
 
+/* MAIN GAME LAYOUT */
+
+.game-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(180px, 0.85fr) minmax(350px, 2fr) minmax(180px, 0.85fr);
+
+    gap: 22px;
+
+    align-items: start;
+
+}
+
+
+/* SIDE PANELS */
+
+.side-panel {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+}
+
+
+.panel-card {
+
+    padding: 20px;
+
+    background: var(--panel-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+}
+
+
+.panel-card h2 {
+
+    margin-bottom: 12px;
+
+    color: var(--accent-color);
+
+    font-family: var(--font-heading);
+
+    font-size: 1.2rem;
+
+}
+
+
+.panel-card p {
+
+    color: var(--muted-text);
+
+    font-size: 0.9rem;
+
+    line-height: 1.7;
+
+}
+
+
+.panel-card p+p {
+
+    margin-top: 10px;
+
+}
+
+
+/* INSTRUCTIONS */
+
+.instructions-list {
+
+    padding-left: 20px;
+
+    color: var(--muted-text);
+
+    font-size: 0.85rem;
+
+    line-height: 1.8;
+
+}
+
+
+/* KEYBOARD DISPLAY */
+
+.keyboard-controls {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin: 15px 0;
+
+}
+
+
+.keyboard-controls span {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 32px;
+
+    height: 32px;
+
+    background: var(--panel-light);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 5px;
+
+    color: var(--accent-color);
+
+    font-weight: bold;
+
+}
+
+
+.small-text {
+
+    font-size: 0.78rem !important;
+
+}
+
+
+/* ORIGINAL PICTURE */
+
+.reference-image-container {
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    border: 2px solid var(--border-color);
+
+    margin: 15px 0;
+
+}
+
+
+.reference-image-container img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+}
+
+
+/* FESTIVE GIFT PANEL */
+
+.festive-card {
+
+    text-align: center;
+
+}
+
+
+.gift-decoration {
+
+    margin-bottom: 10px;
+
+    font-size: 3rem;
+
+}
+
+/* FOOTER */
+
+.game-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-top: 35px;
+
+    padding: 20px 5px;
+
+    border-top: 1px solid var(--border-color);
+
+}
+
+
+.game-footer p {
+
+    color: var(--muted-text);
+
+    font-size: 0.85rem;
+
+}
+
+
+.footer-button {
+
+    background: none;
+
+    border: none;
+
+    color: var(--accent-color);
+
+    font-weight: 600;
+
+}
+
+
+/* WINNING Medal */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.8);
+
+    z-index: 100;
+
+}
+
+
+.modal.hidden {
+
+    display: none;
+
+}
+
+
+.modal-content {
+
+    width: min(100%, 420px);
+
+    padding: 35px;
+
+    background: var(--panel-color);
+
+    border: 1px solid var(--accent-color);
+
+    border-radius: 14px;
+
+    text-align: center;
+
+}
+
+
+.modal-content h2 {
+
+    margin: 20px 0 10px;
+
+    color: var(--accent-color);
+
+    font-family: var(--font-heading);
+
+}
+
+
+.modal-content p {
+
+    color: var(--muted-text);
+
+    margin-bottom: 12px;
+
+}
+
+
+.win-decoration {
+
+    font-size: 2.5rem;
+
+}
+
+
+.win-statistics {
+
+    margin: 20px 0;
+
+}
+
+
+.win-statistics p {
+
+    color: var(--text-color);
+
+}
+
+
+.modal-content button {
+
+    margin: 5px;
+
+}
+
+
+/* SNOWFALL BACKGROUND */
+
+.snowfall {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    opacity: 0.25;
+
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white 50%, transparent),
+        radial-gradient(2px 2px at 90px 70px, white 50%, transparent),
+        radial-gradient(3px 3px at 160px 120px, white 50%, transparent);
+
+    background-size: 200px 200px;
+
+    animation: snowfall 15s linear infinite;
+
+}
+
+
+@keyframes snowfall {
+
+    from {
+
+        background-position: 0 0;
+
+    }
+
+    to {
+
+        background-position: 0 200px;
+
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .snowfall {
+
+        animation: none;
+
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+}
