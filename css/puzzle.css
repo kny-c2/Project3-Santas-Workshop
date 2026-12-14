@@ -270,3 +270,27 @@
     }
 
 }
+
+/* PUZZLE IMAGE PREVIEW  */
+
+.puzzle-board {
+    position: relative;
+    overflow: hidden;
+}
+
+.puzzle-board.preview-mode::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image: var(--preview-image);
+    background-size: 100% 100%;
+    background-position: center;
+
+    opacity: 0.85;
+
+    z-index: 10;
+
+    pointer-events: none;
+}
