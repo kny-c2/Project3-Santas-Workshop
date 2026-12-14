@@ -1,12 +1,12 @@
 <?php
-// stats.php: the logged-in player's stats page.     GET
-// Everything is computed from their real saved games, per board size.
+// stats.php: the logged-in player's stats page.     
+// GET
+// Everything is computed from their real saved games
 require "helpers.php";
 require "game_rules.php";
 require_method('GET');
 $userId = require_login();
 
-// SUM(status = 'completed') counts the rows where that's true (true = 1, false = 0)
 // AVG(CASE WHEN ... END) averages only the completed games
 $stmt = $conn->prepare(
     "SELECT board_size,

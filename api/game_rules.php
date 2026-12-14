@@ -1,5 +1,5 @@
 <?php
-// game_rules.php: the game's rules, on the server side.
+// the game's rules on the server side.
 // Used by new_puzzle.php, use_assist.php, complete.php, me.php, stats.php, and the tests.
 // Opening this file directly does nothing. It only defines settings and functions.
 
@@ -8,8 +8,8 @@
 const BOARD_SIZES  = [3, 4, 6, 8, 10];
 const PICTURE_SETS = ['moonlit_village', 'candlelit_window', 'frosted_pines'];
 
-// The 4 levels. Shuffle size = 'scramble' x (board size squared) single-tile moves.
-// Example: Level 2 on a 4x4 = 2 x 16 = 32 moves.
+// The 4 levels. Shuffle size = 'scramble' x (board size squared) tile moves.
+// Ex. Level 2 on a 4x4 = 2 x 16 = 32 moves.
 const LEVELS = [
     1 => ['name' => 'Snowflake',    'scramble' => 1, 'hints' => 5, 'previews' => 3],
     2 => ['name' => 'Candle',       'scramble' => 2, 'hints' => 3, 'previews' => 2],
@@ -17,16 +17,16 @@ const LEVELS = [
     4 => ['name' => 'Silent Night', 'scramble' => 8, 'hints' => 1, 'previews' => 0],
 ];
 const START_LEVEL   = 2;
-const LEVEL_UP_AT   = 2.0;   // average score at or below this (and no assists) = level up
-const LEVEL_DOWN_AT = 4.0;   // average score at or above this = level down
+const LEVEL_UP_AT   = 2.0;   
+const LEVEL_DOWN_AT = 4.0;   
 
 // ---------- Boards ----------
 // A board is an array of numbers, row by row. 0 = the empty spot.
 
 // The solved board for a size. For 3: [1,2,3,4,5,6,7,8,0]
 function solved_board($size) {
-    $board = range(1, $size * $size - 1);   // range() is built in: [1, 2, ..., n]
-    $board[] = 0;                            // $array[] = x adds x to the end (like JS push)
+    $board = range(1, $size * $size - 1);   
+    $board[] = 0;                            
     return $board;
 }
 function is_solved($board, $size) {
@@ -35,10 +35,10 @@ function is_solved($board, $size) {
 
 // "10,2,7,3" (how MySQL stores it) <-> [10, 2, 7, 3] (how the code uses it)
 function board_from_text($text) {
-    return array_map('intval', explode(',', $text));   // explode() is built in: like JS split()
+    return array_map('intval', explode(',', $text));   
 }
 function board_to_text($board) {
-    return implode(',', $board);                         // implode() is built in: like JS join()
+    return implode(',', $board);                        
 }
 
 // How far every tile is from its home spot, added up. Bigger = more scrambled.
@@ -60,7 +60,7 @@ function move_tile($board, $size, $tile) {
     if (!is_int($tile) || $tile <= 0) {
         return null;
     }
-    $tilePos  = array_search($tile, $board, true);   // array_search() is built in: like JS indexOf()
+    $tilePos  = array_search($tile, $board, true);   
     $blankPos = array_search(0, $board, true);
     if ($tilePos === false) {
         return null;
@@ -136,7 +136,6 @@ function generate_puzzle($size, $level) {
             break;
         }
 
-        // "Strategic": sort by most scrambled, then pick randomly from the top 3
         usort($options, function ($a, $b) {
             return $b['mess'] - $a['mess'];
         });

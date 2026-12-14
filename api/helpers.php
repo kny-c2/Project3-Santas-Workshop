@@ -1,13 +1,11 @@
 <?php
-// helpers.php: shared tools that every API file uses.
+// Shared tools that every API file uses.
 // Every API file starts with require "helpers.php"
 
 // While we're building, put the real error message in the JSON so we can debug.
 // Change this to false before submitting, so players never see server details.
-const DEBUG = true;
+const DEBUG = false;
 
-// Never print PHP warnings onto the page. A warning is HTML, and HTML mixed into
-// our JSON breaks it. (That's the "Unexpected token '<'" error on the course demo.)
 ini_set('display_errors', '0');
 error_reporting(E_ALL);
 

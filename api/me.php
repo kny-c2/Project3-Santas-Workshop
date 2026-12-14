@@ -1,6 +1,6 @@
 <?php
 // me.php: everything about the logged-in player, in one request.
-// Devin's page calls this when it first loads.     GET
+// Devin's page calls this when it first loads.
 require "helpers.php";
 require "game_rules.php";
 require_method('GET');

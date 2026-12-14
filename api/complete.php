@@ -12,7 +12,7 @@ $in = read_json();
 // ---- 1. Check the input ----
 $sessionId = get_int($in, 'session_id');
 $seconds   = get_int($in, 'seconds');
-$moves     = $in['moves'] ?? null;     // ?? = "use null if it's missing"
+$moves     = $in['moves'] ?? null;     // use null if it's missing
 
 if ($sessionId === null || $seconds === null || $seconds < 0 || $seconds > 86400) {
     send_error(422, 'invalid_input', 'Need a session_id and seconds between 0 and 86400');
@@ -28,13 +28,14 @@ foreach ($moves as $tile) {
 
 $conn->begin_transaction();
 try {
-    // ---- 2. Load the game + its starting board (locked until we commit) ----
+    // ---- 2. Load the game + its starting board----
     $stmt = $conn->prepare(
         "SELECT s.user_id, s.board_size, s.level, s.status, s.assisted, s.picture_set,
                 p.start_board, p.par
          FROM game_sessions s JOIN puzzles p ON p.puzzle_id = s.puzzle_id
          WHERE s.session_id = ? FOR UPDATE"
     );
+
     $stmt->bind_param("i", $sessionId);
     $stmt->execute();
     $game = $stmt->get_result()->fetch_assoc();
@@ -56,7 +57,7 @@ try {
     $size     = (int) $game['board_size'];
     $assisted = (bool) $game['assisted'];
 
-    // ---- 3. Don't trust the browser: replay the moves on the real starting board ----
+    // ---- 3. Don't trust the browser. replay the moves on the real starting board ----
     $finalBoard = apply_moves(board_from_text($game['start_board']), $size, $moves);
     if ($finalBoard === null || !is_solved($finalBoard, $size)) {
         $conn->rollback();

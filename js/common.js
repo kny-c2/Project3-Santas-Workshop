@@ -1,4 +1,4 @@
-// common.js: shared setup for Kenny's pages (login, leaderboard, stats, story).
+// Shared setup for Kenny's pages (login, leaderboard, stats, story).
 // Load it after api.js. Every function here is ours.
 
 // Show a message in the page's status area. role="status" makes screen readers read it out.
