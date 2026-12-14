@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Santa's Workshop | Silent Night</title>
+
+    <!-- Main stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/puzzle.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body class="theme-snowfall">
+
+    <!-- Background decorations -->
+    <div class="snowfall" aria-hidden="true"></div>
+
+    <!-- MAIN PAGE -->
+    <div class="game-container">
+
+        <!-- HEADER -->
+        <header class="game-header">
+
+            <div class="header-decoration" aria-hidden="true">
+                ✦ ❄ ✦
+            </div>
+
+            <div class="header-content">
+
+                <p class="header-subtitle">
+                    A CHRISTMAS EVE ADVENTURE
+                </p>
+
+                <h1>Santa's Workshop</h1>
+
+                <p class="header-description">
+                    Silent Night
+                </p>
+
+            </div>
+
+            <!-- Header buttons -->
+            <div class="header-actions">
+
+                <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch day and night mode">
+
+                    ☀
+
+                </button>
+
+                <button id="music-toggle" class="icon-button" type="button" aria-label="Turn music on or off">
+
+                    ♫
+
+                </button>
+
+            </div>
+
+        </header>
+
+<!-- GAME SETTINGS -->
+<section class="settings-panel" aria-label="Puzzle settings">
+
+    <div class="setting-group">
+
+        <label for="picture-select">
+            Choose your picture
+        </label>
+
+        <select id="picture-select">
+
+            <option value="moonlit_village">
+                Moonlit Village
+            </option>
+
+            <option value="candlelit_window">
+                Candlelit Window
+            </option>
+
+            <option value="frosted_pines">
+                Frosted Pines
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div class="setting-group">
+
+        <label for="size-select">
+            Board size
+        </label>
+
+        <select id="size-select">
+
+            <option value="3">3 × 3</option>
+
+            <option value="4" selected>4 × 4</option>
+
+            <option value="6">6 × 6</option>
+
+            <option value="8">8 × 8</option>
+
+            <option value="10">10 × 10</option>
+
+        </select>
+
+    </div>
+
+
+    <button id="new-game-btn" class="primary-button" type="button">
+
+        ✨ New Puzzle
+
+    </button>
+
+</section>
+
+
+<!-- PLAYER STATISTICS -->
+<section class="stats-panel" aria-label="Game statistics">
+
+    <div class="stat-card">
+
+        <span class="stat-icon">🏆</span>
+
+        <div>
+            <p class="stat-label">LEVEL</p>
+            <p class="stat-value" id="player-level">2</p>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span class="stat-icon">🔢</span>
+
+        <div>
+            <p class="stat-label">MOVES</p>
+            <p class="stat-value" id="move-count">0</p>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span class="stat-icon">⏱</span>
+
+        <div>
+            <p class="stat-label">TIME</p>
+            <p class="stat-value" id="game-timer">00:00</p>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span class="stat-icon">💡</span>
+
+        <div>
+            <p class="stat-label">HINTS LEFT</p>
+            <p class="stat-value" id="hints-count">3</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MAIN GAME AREA -->
+<main class="game-layout">
+
+
+    <!-- LEFT PANEL: INSTRUCTIONS -->
+    <aside class="side-panel left-panel">
+
+        <div class="panel-card">
+
+            <h2>Your Mission</h2>
+
+            <p>
+                The Christmas village has been scattered
+                across the board!
+            </p>
+
+            <p>
+                Slide the tiles into the empty space
+                until the original picture is restored.
+            </p>
+
+        </div>
+
+
+        <div class="panel-card">
+
+            <h2>How to Play</h2>
+
+            <ul class="instructions-list">
+
+                <li>
+                    Click a tile next to the empty space.
+                </li>
+
+                <li>
+                    Use your arrow keys to move tiles.
+                </li>
+
+                <li>
+                    Restore the original Christmas picture.
+                </li>
+
+                <li>
+                    Complete the puzzle to earn rewards!
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="panel-card">
+
+            <h2>Keyboard Controls</h2>
+
+            <div class="keyboard-controls">
+
+                <span>↑</span>
+                <span>↓</span>
+                <span>←</span>
+                <span>→</span>
+
+            </div>
+
+            <p class="small-text">
+                Use your arrow keys to slide tiles.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CENTER PANEL: PUZZLE BOARD -->
+    <section class="puzzle-section">
+
+        <div class="puzzle-heading">
+
+            <div>
+
+                <p class="picture-category">
+                    YOUR CHRISTMAS SCENE
+                </p>
+
+                <h2 id="picture-title">
+                    Moonlit Village
+                </h2>
+
+            </div>
+
+            <span id="board-size-label" class="board-size-label">
+
+                4 × 4
+
+            </span>
+
+        </div>
+
+
+        <!-- JavaScript generates the puzzle tiles here -->
+        <div id="puzzle-board" class="puzzle-board" role="group" aria-label="Sliding picture puzzle">
+
+        </div>
+
+
+        <!-- Puzzle controls -->
+        <div class="puzzle-controls">
+
+            <button id="reset-btn" class="control-button" type="button">
+
+                ↻ Reset
+
+            </button>
+
+
+            <button id="hint-btn" class="control-button hint-button" type="button">
+
+                💡 Hint
+
+            </button>
+
+
+            <button id="preview-btn" class="control-button" type="button">
+
+                👁 Preview
+
+            </button>
+
+        </div>
+
+
+        <!-- Game status message -->
+        <p id="game-message" class="game-message" role="status" aria-live="polite">
+
+            Restore the picture to complete your mission!
+
+        </p>
+
+    </section>
+<!-- RIGHT PANEL: ORIGINAL PICTURE -->
+<aside class="side-panel right-panel">
+
+    <div class="panel-card preview-card">
+
+        <h2>Original Picture</h2>
+
+        <p>
+            This is what your completed puzzle
+            should look like.
+        </p>
+
+        <div class="reference-image-container">
+
+            <img id="reference-image" src="images/moonlit-village.jpg"
+                alt="Completed Moonlit Village Christmas picture">
+
+        </div>
+
+        <p class="small-text">
+            Reconstruct this Christmas scene
+            one tile at a time!
+        </p>
+
+    </div>
+
+
+    <div class="panel-card festive-card">
+
+        <div class="gift-decoration" aria-hidden="true">
+            🎁
+        </div>
+
+        <h2>Spread Christmas Magic</h2>
+
+        <p>
+            Every completed puzzle brings you
+            closer to unlocking the magic of Christmas Eve.
+        </p>
+
+    </div>
+
+</aside>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="game-footer">
+
+    <p>
+        ✦ Made with Christmas Magic ✦
+    </p>
+
+    <button id="main-menu-btn" class="footer-button" type="button">
+
+        Main Menu
+
+    </button>
+
+</footer>
+
+
+<!-- WINNING MODAL -->
+<div id="win-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+
+    <div class="modal-content">
+
+        <div class="win-decoration" aria-hidden="true">
+            🎄 ✨ 🎁
+        </div>
+
+        <h2 id="win-title">
+            You Restored Silent Night!
+        </h2>
+
+        <p>
+            The Christmas village is beautiful again!
+        </p>
+
+        <div class="win-statistics">
+
+            <p>
+                Moves:
+                <span id="final-moves">0</span>
+            </p>
+
+            <p>
+                Time:
+                <span id="final-time">00:00</span>
+            </p>
+
+        </div>
+
+        <button id="play-again-btn" class="primary-button" type="button">
+
+            Play Again
+
+        </button>
+
+        <button id="close-win-btn" class="control-button" type="button">
+
+            Close
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- BACKGROUND MUSIC -->
+<audio id="background-music" src="audio/christmas-music.mp3" loop>
+</audio>
+
+
+<!-- JAVASCRIPT FILES -->
+
+<!-- Kenny's API loads before our game scripts -->
+<script src="js/api.js"></script>
+
+<script src="js/timer.js"></script>
+<script src="js/board.js"></script>
+<script src="js/puzzle.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/main.js"></script>
+
+</div>
+
+</body>
+
+</html>
